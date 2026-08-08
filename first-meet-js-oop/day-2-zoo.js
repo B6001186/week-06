@@ -75,15 +75,26 @@ class Bear extends Animal {
 class Visitor {
   constructor(name) {
     this.name = name;
-    this.position = 0
+    this.position = 0;
   }
 
   moveLeft() {
-    console.log(`${this.name} walks to the left.`)
-  }
-    moveRight() {
-      console.log(`${this.name} walks to the right.`)
+    if (this.position !== 0) {
+      this.position -= 1;
+      return `${this.name} walks to the left.`;
+    } else {
+      return `${this.name} is already at the entrance.`;
     }
+  }
+
+  moveRight(lengthZooPath) {
+    if (this.position !== lengthZooPath) {
+      this.position += 1;
+      return `${this.name} walks to the right.`;
+    } else {
+      return `${this.name} is already at the end of zoo path.`;
+    }
+  }
 }
 
 const animals = [
@@ -137,48 +148,52 @@ const zooName = "JS Terminal Zoo";
 const visitor = new Visitor("Faii");
 
 function showZooDirectory() {
-  console.log(`\n Zoo directory`);
+  console.log(`\nZoo directory`);
   console.table(animals);
 }
 
 function displayZoo() {
   console.log(`\n === ${zooName} ===`);
 
-  let path1 = "";
+  let path1 = [];
+  path1 = zooPath.map((item) => item?.symbol);
+  console.log(path1.join(" — "));
 
+  let path2 = [];
   for (let i = 0; i < zooPath.length; i++) {
-    if (i > 0) {
-      path1 = path1 + " — " + zooPath[i].symbol;
+    if (i === visitor.position) {
+      path2.push("👩");
     } else {
-      path1 = path1 + zooPath[i].symbol;
+      path2.push("⬜");
     }
   }
-
-  let path2 = "";
-  for (let j = 0; j < zooPath.length; j++) {
-    if (j > 0) {
-      path2 = path2 + " — " + "⬜";
-    } else {
-      path2 = path2 + "👨";
-    }
-  }
-
-  console.log(path1);
-  //console.log(path2);
+  console.log(path2.join(" — "));
 }
 
 function inspectLocation() {
-//   console.log(`You are at:`);
-//   for (let i = 0; i < zooPath.length; i++) {
-//     switch (i) {
-//       case 0:
-//         `${zooPath[i].name}`;
-//         break;
-//     }
-//   }
+  // console.log(`now position is ${visitor.position}`);
+
+  if (visitor.position != null) {
+    if (zooPath[visitor.position].description != undefined) {
+      console.log(`\nYou are at: ${zooPath[visitor.position].name}`);
+      console.log(`${zooPath[visitor.position].description}`);
+    } else {
+      console.log(`\nYou are at: ${zooPath[visitor.position].name}`);
+      console.log(
+        `${zooPath[visitor.position].animal?.name} is a ${zooPath[visitor.position].animal?.species}`,
+      );
+      console.log(`${zooPath[visitor.position].animal?.name} roars!`);
+    }
+  }
 }
 
-function prepareAnimalFood() {}
+function prepareAnimalFood() {
+  console.log(`\nThe zookeeper is preparing the animal feed...`)
+  setTimeout(() => {
+    console.log("The animal feed is ready.");
+  }, 2000);
+  console.log(`Visitors can continue exploring.`)
+}
 
 console.log(`Welcome to the ${zooName} Explorer.`);
 showZooDirectory();
